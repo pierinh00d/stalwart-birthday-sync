@@ -1,0 +1,20 @@
+services:
+  birthday-sync:
+    build:
+      context: .
+      pull: true          # riscarica sempre l'ultima python:3.13-slim
+      args:
+        CACHEBUST: ${CACHEBUST:-0}
+    image: stalwart-birthday-sync:latest
+    container_name: stalwart-birthday-sync
+    restart: unless-stopped
+    init: true
+    env_file: .env
+    # Se Stalwart gira nello stesso host Docker puoi agganciarti alla sua rete
+    # e usare STALWART_URL=http://stalwart:8080
+    # networks: [stalwart]
+
+# networks:
+#   stalwart:
+#     external: true
+#     name: <nome_rete_di_stalwart>
